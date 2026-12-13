@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Stats Hub — Live Stats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css?v=roblox3" />
+  <link rel="stylesheet" href="dashboard.css?v=roblox3" />
+</head>
+<body class="theme-dark">
+  <header class="top-nav">
+    <a class="nav-brand" href="index.html" data-nav-page="index.html">
+      <span class="roblox-logo-mark" aria-hidden="true"></span>
+      <span class="nav-brand-text">
+        <span class="nav-brand-title">CREATOR STATS HUB</span>
+        <span class="nav-brand-sub">ROBLOX ANALYTICS PORTAL</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a class="nav-link" href="index.html" data-nav-page="index.html">Pipeline</a>
+      <a class="nav-link active" href="analytics.html" data-nav-page="analytics.html">Live Stats</a>
+      <a class="nav-link" href="articles.html" data-nav-page="articles.html">Article &amp; Audit</a>
+      <a class="nav-link" href="export.html" data-nav-page="export.html">Studio Export</a>
+    </nav>
+
+    <div class="nav-run-pill" id="navRunPill" title="Active SQLite Pipeline Run">
+      <span class="nav-run-dot"></span>
+      <span class="nav-run-id">#--</span>
+      <span class="nav-run-topic">Loading active run...</span>
+    </div>
+  </header>
+
+  <main class="telemetry-shell">
+    <section class="telemetry-header">
+      <div>
+        <div class="telemetry-kicker">STAGE 5 · KEYLESS PUBLIC WEB APIS · REAL-TIME SNAPSHOT</div>
+        <h1 class="telemetry-title">Live Roblox &amp; Steam Telemetry</h1>
+        <p class="telemetry-sub" id="telemetryTimestamp">
+          Querying <code>apis.roblox.com</code>, <code>games.roblox.com</code>, and <code>api.steampowered.com</code>.
+        </p>
+      </div>
+      <div class="telemetry-actions">
+        <button id="refreshLiveBtn" class="btn-refresh" type="button">
+          Refresh Live Roblox API
+        </button>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi-card kpi-card-live">
+        <span class="kpi-label"><span class="live-pulse-dot" aria-hidden="true"></span>LIVE CONCURRENT PLAYERS (CCU)</span>
+        <strong class="kpi-value tabular-nums" id="kpiTotalCcu">--</strong>
+        <span class="kpi-meta tabular-nums" id="kpiCcuSplit">Roblox + Steam tracked</span>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">TOTAL VISITS (ROBLOX)</span>
+        <strong class="kpi-value tabular-nums" id="kpiTotalVisits">--</strong>
+        <span class="kpi-meta" id="kpiVisitsMeta">Cumulative lifetime visits</span>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">TOTAL FAVORITES (ROBLOX)</span>
+        <strong class="kpi-value tabular-nums" id="kpiTotalFavs">--</strong>
+        <span class="kpi-meta" id="kpiFavsMeta">Verified user favorites</span>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">PRIMARY VERIFIED %</span>
+        <strong class="kpi-value tabular-nums" id="kpiPrimaryPct">--</strong>
+        <span class="kpi-meta" id="kpiPrimaryMeta">Direct API + IR disclosures</span>
+      </article>
+    </section>
+
+    <section class="workspace-split">
+      <div class="panel-card chart-panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-heading">Live Concurrent Players Comparison</h2>
+            <p class="panel-caption">Hover bars to inspect exact CCU, Universe ID, visits, and community approval.</p>
+          </div>
+          <span class="badge badge-primary">Primary / Verified</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="telemetryChartCanvas" height="320"></canvas>
+          <div id="chartTooltip" class="chart-tooltip" hidden></div>
+        </div>
+      </div>
+
+      <aside class="panel-card add-game-panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-heading">1-Line Add Game</h2>
+            <p class="panel-caption">
+              Persists to SQLite <code>tracked_games</code>, syncs <code>config/games_config.py</code>,
+              and auto-refreshes metrics, PNG chart, and <code>.docx</code>.
+            </p>
+          </div>
+        </div>
+
+        <form id="addGameForm" class="add-game-form">
+          <div class="field-group">
+            <label for="gamePlatform">Platform</label>
+            <select id="gamePlatform">
+              <option value="roblox" selected>Roblox (Place ID → Universe ID)</option>
+              <option value="steam">Steam (App ID)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="gameName">Game Name</label>
+            <input
+              id="gameName"
+              type="text"
+              placeholder="e.g., Dress To Impress"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="gameExternalId">Place ID / Steam App ID</label>
+            <input
+              id="gameExternalId"
+              type="number"
+              min="1"
+              placeholder="e.g., 15101393044"
+              required
+            />
+          </div>
+
+          <button id="addGameBtn" class="btn-add-game" type="submit">
+            Add &amp; Refresh Pipeline
+          </button>
+        </form>
+
+        <div class="quick-examples">
+          <span class="examples-label">Quick test IDs:</span>
+          <button type="button" class="example-chip" data-platform="roblox" data-name="Dress To Impress" data-id="15101393044">
+            Dress To Impress (15101393044)
+          </button>
+          <button type="button" class="example-chip" data-platform="roblox" data-name="Doors" data-id="6516141723">
+            DOORS (6516141723)
+          </button>
+          <button type="button" class="example-chip" data-platform="steam" data-name="Team Fortress 2" data-id="440">
+            TF2 Steam (440)
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel-card table-panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-heading">Live Game Telemetry Table</h2>
+          <p class="panel-caption">Direct unauthenticated public API records stored in SQLite <code>live_metrics</code>.</p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="telemetry-table">
+          <thead>
+            <tr>
+              <th>Game Title</th>
+              <th>Platform</th>
+              <th>Place / App ID</th>
+              <th>Universe ID</th>
+              <th class="num-col">Playing (CCU)</th>
+              <th class="num-col">Visits</th>
+              <th class="num-col">Favorited Count</th>
+              <th class="num-col">Approval %</th>
+              <th>Provenance</th>
+            </tr>
+          </thead>
+          <tbody id="telemetryTableBody">
+            <tr><td colspan="9" class="loading-row">Loading live telemetry...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="seed_data.js"></script>
+  <script src="exporters.js"></script>
+  <script src="api.js?v=roblox9"></script>
+  <script src="dashboard.js?v=roblox9"></script>
+</body>
+</html>

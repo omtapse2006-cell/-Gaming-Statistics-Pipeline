@@ -1,0 +1,606 @@
+/* ==========================================================================
+   ROBLOX CREATOR HUB · AUTHENTIC DESIGN SYSTEM (getdesign.md)
+   ========================================================================== */
+
+:root {
+  /* Roblox Creator Dark Surface Tokens */
+  --bg-canvas: #111216;
+  --bg-surface: #191B1F;
+  --bg-surface-elevated: #23252B;
+  --border-subtle: #2B2D33;
+  --border-focus: #FFFFFF;
+
+  /* Typography Hierarchy */
+  --text-primary: #FFFFFF;
+  --text-secondary: #BDBEC2;
+  --text-muted: #808287;
+
+  /* Official Roblox Brand & Semantic Accents */
+  --roblox-play-green: #00B06F;
+  --roblox-play-green-hover: #009960;
+  --roblox-play-green-soft: rgba(0, 176, 111, 0.14);
+
+  --roblox-blue: #00A2FF;
+  --roblox-blue-hover: #0088D6;
+  --roblox-blue-soft: rgba(0, 162, 255, 0.14);
+
+  --roblox-amber: #F5A623;
+  --roblox-amber-soft: rgba(245, 166, 35, 0.14);
+
+  --roblox-crimson: #E2231A;
+  --roblox-crimson-soft: rgba(226, 35, 26, 0.16);
+
+  /* Typography Families (Builder Sans Aesthetic via Montserrat + Inter + JetBrains Mono) */
+  --font-display: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Geometric Radii & Layout */
+  --nav-height: 60px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --transition-ui: 0.15s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: #111216;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Full-Bleed Fluid Layout Containers Across All 4 Pages */
+.top-nav,
+header,
+main,
+.runner-shell,
+.telemetry-shell,
+.editorial-workspace,
+.studio-shell,
+.container,
+.page-wrapper,
+.content-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+main,
+.runner-shell,
+.telemetry-shell,
+.editorial-workspace,
+.studio-shell {
+  padding-top: 16px;
+  padding-bottom: 36px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   GLOBAL TOP NAVIGATION BAR (create.roblox.com Creator Hub Layout)
+   ========================================================================== */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 0 28px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  gap: 20px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+/* Pure-CSS Roblox Tilted-Square Emblem */
+.roblox-logo-mark {
+  width: 24px;
+  height: 24px;
+  background: var(--text-primary);
+  border-radius: 4px;
+  transform: rotate(-15deg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.roblox-logo-mark::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--bg-canvas);
+  border-radius: 1.5px;
+}
+
+.nav-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.nav-brand-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.nav-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Center Horizontal Tabs with Crisp Bottom Indicator Bar */
+.nav-links {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0 14px;
+  transition: color var(--transition-ui), background-color var(--transition-ui);
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nav-link.active {
+  color: var(--text-primary);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 3px;
+  background: var(--text-primary);
+  border-radius: 3px 3px 0 0;
+}
+
+/* Right Live Run #ID Pill */
+.nav-run-pill {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  max-width: 270px;
+  flex-shrink: 0;
+}
+
+.nav-run-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--roblox-play-green);
+  flex-shrink: 0;
+}
+
+.nav-run-id {
+  color: var(--roblox-play-green);
+  font-weight: 600;
+}
+
+.nav-run-topic {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   SHARED BADGES & ROBLOX PLAY BUTTONS
+   ========================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.badge-primary {
+  background: var(--roblox-play-green-soft);
+  color: #2AD895;
+  border: 1px solid rgba(0, 176, 111, 0.35);
+}
+
+.badge-third-party {
+  background: var(--roblox-amber-soft);
+  color: #FFB84D;
+  border: 1px solid rgba(245, 166, 35, 0.35);
+}
+
+.badge-flagged {
+  background: var(--roblox-crimson-soft);
+  color: #FF6B63;
+  border: 1px solid rgba(226, 35, 26, 0.4);
+}
+
+.badge-neutral {
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Toast Notification */
+.toast-banner {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 999;
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-focus);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast-banner.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   FULL-BLEED EDGE-TO-EDGE ROBLOX VIDEO BANNER (ZERO SIDE GAPS)
+   ========================================================================== */
+.roblox-ad-banner {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 34vw, 470px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: #0B0C0F;
+  overflow: hidden;
+}
+
+.roblox-ad-video-main {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .roblox-ad-banner {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 1024px) {
+  .top-nav {
+    padding: 0 14px;
+  }
+  .nav-brand-sub,
+  .nav-run-pill {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   ARTICLE READER: WARM EDITORIAL CREAM PAPER SHEET (articles.html only)
+   ========================================================================== */
+.article-pane.article-paper {
+  background-color: #FAF8F5;
+  color: #111216;
+  border: 1px solid #E4DFD5;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  min-width: 0;
+  overflow: visible;
+}
+
+/* Warm-tinted top metadata strip inside the cream card */
+.article-pane.article-paper .article-toolbar {
+  background: #F1EDE4;
+  border-bottom: 1px solid #E4DFD5;
+  border-radius: 12px 12px 0 0;
+  color: #3A3D45;
+  padding: 14px 28px;
+}
+
+.article-pane.article-paper .badge-primary {
+  background: rgba(0, 140, 88, 0.12);
+  color: #007A4D;
+  border: 1px solid rgba(0, 140, 88, 0.35);
+}
+
+.article-pane.article-paper .toolbar-note {
+  color: #3A3D45;
+}
+
+.article-pane.article-paper .toolbar-note code {
+  background: #E6E0D4;
+  color: #111216;
+  border: 1px solid #D6CFC1;
+}
+
+.article-pane.article-paper .btn-copy-docs {
+  background: #00A2FF;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.article-pane.article-paper .btn-copy-docs:hover {
+  background: #0088D6;
+}
+
+/* Subtle editorial preview eyebrow & read-time strip */
+.article-pane.article-paper .article-paper-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 28px 12px;
+  background-color: #FAF8F5;
+  border-bottom: 1px solid #EDE8DD;
+}
+
+.article-pane.article-paper .eyebrow-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #3A3D45;
+  background: #EFEAE0;
+  border: 1px solid #DFD9CE;
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+
+.article-pane.article-paper .eyebrow-metrics {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #525660;
+}
+
+/* Cream Paper Article Body Typography */
+.article-pane.article-paper .broadsheet-article {
+  background-color: #FAF8F5;
+  color: #111216;
+  padding: 28px 28px 36px;
+  border-radius: 0 0 12px 12px;
+  min-width: 0;
+}
+
+.article-pane.article-paper .broadsheet-article .loading-placeholder {
+  color: #525660;
+}
+
+.article-pane.article-paper .broadsheet-article h1 {
+  color: #0F1115;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.article-pane.article-paper .broadsheet-article h1 + p,
+.article-pane.article-paper .broadsheet-article h1 + p em {
+  color: #525660;
+  font-style: italic;
+}
+
+.article-pane.article-paper .broadsheet-article h2,
+.article-pane.article-paper .broadsheet-article h3 {
+  color: #111216;
+  border-bottom: 1px solid #E4DFD5;
+  padding-bottom: 6px;
+  margin-top: 24px;
+}
+
+.article-pane.article-paper .broadsheet-article p,
+.article-pane.article-paper .broadsheet-article li {
+  color: #1C1E24;
+  line-height: 1.72;
+  font-size: 1.02rem;
+}
+
+.article-pane.article-paper .broadsheet-article strong {
+  color: #000000;
+  font-weight: 700;
+}
+
+.article-pane.article-paper .broadsheet-article a:not(.citation-ref) {
+  color: #0072C6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.article-pane.article-paper .broadsheet-article a:not(.citation-ref):hover {
+  color: #005A9E;
+}
+
+.article-pane.article-paper .broadsheet-article code {
+  background: #E6E0D4;
+  color: #111216;
+  border: 1px solid #D6CFC1;
+}
+
+/* High-contrast clickable citation pills */
+.article-pane.article-paper .broadsheet-article .citation-ref {
+  background: #00A2FF;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.article-pane.article-paper .broadsheet-article .citation-ref:hover {
+  background: #0088D6;
+}
+
+/* Tables inside the cream sheet */
+.article-pane.article-paper .broadsheet-article .table-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 16px 0 22px;
+  border: 1px solid #DFD9CE;
+  border-radius: 8px;
+}
+
+.article-pane.article-paper .broadsheet-article table,
+.article-pane.article-paper .broadsheet-article .editorial-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: none;
+  margin: 0;
+  background: #FAF8F5;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.article-pane.article-paper .broadsheet-article table th,
+.article-pane.article-paper .broadsheet-article .editorial-table th {
+  background: #F3EFE6;
+  color: #111216;
+  border: 1px solid #DFD9CE;
+  padding: 7px 7px;
+  font-size: 10.5px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.article-pane.article-paper .broadsheet-article table td,
+.article-pane.article-paper .broadsheet-article .editorial-table td {
+  background: #FAF8F5;
+  color: #111216;
+  border: 1px solid #DFD9CE;
+  padding: 7px 7px;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.article-pane.article-paper .broadsheet-article table th:first-child,
+.article-pane.article-paper .broadsheet-article table td:first-child,
+.article-pane.article-paper .broadsheet-article .editorial-table th:first-child,
+.article-pane.article-paper .broadsheet-article .editorial-table td:first-child {
+  white-space: normal;
+  min-width: 120px;
+}
+
+.article-pane.article-paper .broadsheet-article table tr:nth-child(even) td,
+.article-pane.article-paper .broadsheet-article .editorial-table tr:nth-child(even) td {
+  background: #F6F2EA;
+}
+
+/* Source footnotes inside the cream paper sheet */
+.article-pane.article-paper .broadsheet-article .source-footnote {
+  background: #F3EFE6;
+  border: 1px solid #DFD9CE;
+  color: #2B2E36;
+  font-size: 0.85rem !important;
+  line-height: 1.55;
+}
+
+.article-pane.article-paper .broadsheet-article .source-footnote .source-num {
+  color: #0072C6;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.article-pane.article-paper .broadsheet-article .source-footnote.is-highlighted {
+  background: rgba(0, 162, 255, 0.12);
+  border-color: #00A2FF;
+  color: #111216;
+}
+
+@media (max-width: 1080px) {
+  .article-pane.article-paper .article-toolbar,
+  .article-pane.article-paper .article-paper-eyebrow {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .article-pane.article-paper .broadsheet-article {
+    padding: 24px 20px;
+  }
+}

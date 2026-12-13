@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Stats Hub — Pipeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css?v=roblox7" />
+  <link rel="stylesheet" href="landing.css?v=roblox7" />
+</head>
+
+<body>
+  <header class="top-nav">
+    <a class="nav-brand" href="index.html" data-nav-page="index.html">
+      <span class="roblox-logo-mark" aria-hidden="true"></span>
+      <span class="nav-brand-text">
+        <span class="nav-brand-title">CREATOR STATS HUB</span>
+        <span class="nav-brand-sub">ROBLOX ANALYTICS PORTAL</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a class="nav-link active" href="index.html" data-nav-page="index.html">Pipeline</a>
+      <a class="nav-link" href="analytics.html" data-nav-page="analytics.html">Live Stats</a>
+      <a class="nav-link" href="articles.html" data-nav-page="articles.html">Article &amp; Audit</a>
+      <a class="nav-link" href="export.html" data-nav-page="export.html">Studio Export</a>
+    </nav>
+
+    <div class="nav-run-pill" id="navRunPill" title="Active SQLite Pipeline Run">
+      <span class="nav-run-dot"></span>
+      <span class="nav-run-id">#--</span>
+      <span class="nav-run-topic">Loading active run...</span>
+    </div>
+  </header>
+
+  <main class="runner-shell">
+    <!-- Full-Bleed Edge-to-Edge Video Showcase Banner (Zero Side Gaps, Zero Text Overlap) -->
+    <section class="roblox-ad-banner" aria-label="Roblox Showcase Video">
+      <video class="roblox-ad-video-main" autoplay muted loop playsinline preload="metadata"
+        aria-label="Roblox Showcase Video">
+        <source src="roblox_hero.mp4" type="video/mp4" />
+      </video>
+    </section>
+
+    <!-- Search & Topic Runner Card Cleanly Below Video Banner -->
+    <section class="hero-card">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-badge">$0 COST · KEYLESS ROBLOX &amp; STEAM TELEMETRY · SQLITE GROUNDED</span>
+      </div>
+      <h1 class="hero-title">Turn any gaming statistics topic into a verified, illustrated article.</h1>
+      <p class="hero-subtitle">
+        Executes automated source discovery, Primary vs. Third-Party provenance tagging, live public API
+        telemetry, grounded drafting, independent numeric fact-checking, 300 DPI Matplotlib rendering,
+        and Google Docs <code>.docx</code> export.
+      </p>
+
+      <form class="command-bar" id="pipelineForm">
+        <label class="sr-only" for="topicInput">Gaming statistics topic</label>
+        <span class="command-prefix" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input id="topicInput" class="command-input" type="text"
+          value="Roblox player count and engagement statistics (2026)"
+          placeholder="Enter any gaming statistics topic (e.g., Valorant esports viewership 2026)..." required />
+        <button id="runPipelineBtn" class="command-submit" type="submit">
+          ▶ Run 7-Stage Pipeline
+        </button>
+      </form>
+
+      <div class="preset-row" id="presetPills">
+        <span class="preset-label">Presets:</span>
+        <button type="button" class="preset-pill" data-topic="Roblox player count and engagement statistics (2026)">
+          Roblox engagement (2026)
+        </button>
+        <button type="button" class="preset-pill"
+          data-topic="Counter-Strike 2 Steam concurrent player statistics (2026)">
+          Counter-Strike 2 Steam CCU
+        </button>
+        <button type="button" class="preset-pill"
+          data-topic="Minecraft active player count and sales statistics (2026)">
+          Minecraft player &amp; sales
+        </button>
+        <button type="button" class="preset-pill" data-topic="Valorant esports viewership and player statistics (2026)">
+          Valorant esports stats
+        </button>
+      </div>
+    </section>
+
+    <section class="stepper-panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">7-Stage Pipeline Execution Stepper</h2>
+          <p class="panel-desc" id="stepperStatusText">
+            Inspecting active run from SQLite (<code>pipeline.db</code>).
+          </p>
+        </div>
+        <div class="panel-meta-badges">
+          <span class="badge badge-neutral tabular-nums" id="activeRunBadge">Run #--</span>
+          <span class="badge badge-primary" id="activeStatusBadge">Ready</span>
+        </div>
+      </div>
+
+      <div class="stepper-grid" id="stepperGrid">
+        <!-- Populated dynamically by landing.js -->
+      </div>
+    </section>
+
+    <section class="inspect-grid">
+      <article class="inspect-card">
+        <div class="inspect-kicker">STAGE 5 · LIVE TELEMETRY</div>
+        <h3 class="inspect-heading" id="cardLiveCcu">--</h3>
+        <p class="inspect-copy" id="cardLiveDesc">Tracked Roblox &amp; Steam live concurrent players.</p>
+        <a class="inspect-link" href="analytics.html" data-nav-page="analytics.html">
+          Open Live Telemetry Dashboard →
+        </a>
+      </article>
+
+      <article class="inspect-card">
+        <div class="inspect-kicker">STAGES 3 &amp; 4 · ARTICLE &amp; AUDIT</div>
+        <h3 class="inspect-heading" id="cardAuditScore">--</h3>
+        <p class="inspect-copy" id="cardAuditDesc">Fact-checked claims grounded in SQLite citations.</p>
+        <a class="inspect-link" href="articles.html" data-nav-page="articles.html">
+          Inspect Article &amp; Fact-Check →
+        </a>
+      </article>
+
+      <article class="inspect-card">
+        <div class="inspect-kicker">STAGES 6 &amp; 7 · STUDIO EXPORTS</div>
+        <h3 class="inspect-heading" id="cardExportReady">300 DPI + DOCX</h3>
+        <p class="inspect-copy" id="cardExportDesc">Publication-ready chart, Google Docs .docx, and audit JSON.</p>
+        <a class="inspect-link" href="export.html" data-nav-page="export.html">
+          Open Infographic &amp; Export Studio →
+        </a>
+      </article>
+    </section>
+
+    <section class="history-panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">SQLite Run History</h2>
+          <p class="panel-desc">Select any prior run to synchronize all 4 pages with its stored artifacts.</p>
+        </div>
+      </div>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Run ID</th>
+              <th>Topic</th>
+              <th>Status</th>
+              <th>Stage</th>
+              <th>Created (UTC)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="runsHistoryBody">
+            <tr>
+              <td colspan="6" class="empty-cell">Loading SQLite run history...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="seed_data.js"></script>
+  <script src="exporters.js"></script>
+  <script src="api.js?v=roblox7"></script>
+  <script src="landing.js?v=roblox7"></script>
+</body>
+
+</html>

@@ -1,0 +1,654 @@
+/* ==========================================================================
+   PAGE 3: ROBLOX DEVFORUM / CREATOR DOCUMENTATION SPLIT VIEW (editorial.css)
+   ========================================================================== */
+
+.editorial-workspace {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 16px 24px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(340px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* Left 65% DevForum Reading Card */
+.article-pane {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  min-width: 0;
+  overflow: visible;
+}
+
+.article-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 28px;
+  background: var(--bg-surface-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  flex-wrap: wrap;
+}
+
+.toolbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toolbar-note {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.toolbar-note code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-copy-docs {
+  background: var(--roblox-blue);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 9px 16px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-ui);
+}
+
+.btn-copy-docs:hover {
+  background: var(--roblox-blue-hover);
+}
+
+.broadsheet-article {
+  padding: 32px 28px 44px;
+  font-family: var(--font-sans);
+  line-height: 1.72;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.broadsheet-article h1 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.7vw, 32px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  color: var(--text-primary);
+}
+
+.broadsheet-article h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 28px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.broadsheet-article h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 20px 0 8px;
+  color: var(--text-primary);
+}
+
+.broadsheet-article p {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+.broadsheet-article strong {
+  color: var(--text-primary);
+}
+
+.broadsheet-article a {
+  color: var(--roblox-blue);
+}
+
+.broadsheet-article ul,
+.broadsheet-article ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.broadsheet-article li {
+  margin-bottom: 9px;
+  font-size: 14.5px;
+}
+
+.broadsheet-article code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+}
+
+.broadsheet-article .table-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 18px 0 22px;
+  border-radius: var(--radius-sm);
+}
+
+.broadsheet-article .editorial-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border-subtle);
+}
+
+.broadsheet-article .editorial-table th {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  text-align: left;
+  padding: 8px 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.broadsheet-article .editorial-table td {
+  padding: 8px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.broadsheet-article .editorial-table th:first-child,
+.broadsheet-article .editorial-table td:first-child {
+  white-space: normal;
+  min-width: 120px;
+}
+
+.broadsheet-article .editorial-table tr:nth-child(even) td {
+  background: var(--bg-surface);
+}
+
+/* Roblox Studio Blue Citation Badges */
+.citation-ref {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #FFFFFF !important;
+  background: var(--roblox-blue);
+  padding: 1px 6px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin: 0 2px;
+  transition: background-color var(--transition-ui);
+}
+
+.citation-ref:hover {
+  background: var(--roblox-blue-hover);
+}
+
+.source-footnote {
+  font-size: 12.5px !important;
+  color: var(--text-secondary);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  word-break: break-word;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.source-footnote.is-highlighted {
+  background: var(--roblox-blue-soft);
+  border-color: var(--roblox-blue);
+}
+
+/* Right 35% Audit & Source Inspector */
+.inspector-pane {
+  position: sticky;
+  top: 80px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  max-height: calc(100vh - 102px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inspector-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--roblox-play-green);
+  margin-bottom: 4px;
+}
+
+.inspector-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.inspector-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.inspector-sub code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--roblox-blue);
+}
+
+.audit-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.audit-stat {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.audit-stat-lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.audit-stat-val {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.audit-stat-val.emerald {
+  color: var(--roblox-play-green);
+}
+
+.audit-stat-val.amber {
+  color: var(--roblox-amber);
+}
+
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition-ui), color var(--transition-ui), background-color var(--transition-ui);
+}
+
+.filter-btn:hover {
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background: var(--roblox-blue);
+  color: #FFFFFF;
+  border-color: var(--roblox-blue);
+}
+
+.inspector-scroll {
+  overflow-y: auto;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-label {
+  margin: 6px 0 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.claims-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.claim-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  background: var(--bg-canvas);
+  transition: border-color var(--transition-ui), background-color var(--transition-ui);
+}
+
+.claim-card.is-selected {
+  border-color: var(--border-focus);
+  background: var(--bg-surface-elevated);
+}
+
+.claim-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.claim-cite {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.claim-text {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.claim-text strong {
+  color: var(--text-primary);
+}
+
+.claim-note {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.claim-note a {
+  color: var(--roblox-blue);
+  text-decoration: none;
+}
+
+.claim-note a:hover {
+  text-decoration: underline;
+}
+
+.topic-scope-notice {
+  background: var(--roblox-blue-soft);
+  border: 1px solid rgba(0, 162, 255, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.claim-actions {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.api-endpoint-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 3px 7px;
+  border-radius: 6px;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-api-proof {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition-ui), background-color var(--transition-ui);
+}
+
+.btn-api-proof:hover {
+  border-color: var(--border-focus);
+  background: var(--bg-surface);
+}
+
+/* Roblox Studio Output Console Modal (#111216 background, monospace JSON, green HTTP 200) */
+.proof-modal-backdrop[hidden] {
+  display: none;
+}
+
+.proof-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(8, 9, 12, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.proof-modal-dialog {
+  width: 100%;
+  max-width: 780px;
+  max-height: 88vh;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.proof-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.proof-modal-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.proof-timestamp {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.proof-modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.proof-close-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.proof-close-btn:hover {
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+}
+
+.proof-meta-grid {
+  padding: 12px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.proof-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.proof-meta-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.proof-meta-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--roblox-blue);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  word-break: break-all;
+}
+
+.proof-meta-link {
+  font-size: 12.5px;
+  color: var(--roblox-play-green);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.proof-meta-link:hover {
+  text-decoration: underline;
+}
+
+.proof-json-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 22px;
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.proof-copy-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.proof-copy-btn:hover {
+  border-color: var(--border-focus);
+}
+
+.proof-json-pre {
+  margin: 0;
+  padding: 16px 22px;
+  background: var(--bg-canvas);
+  color: #E2E8F0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow: auto;
+  max-height: 46vh;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.json-key { color: #00A2FF; }
+.json-str { color: #00B06F; }
+.json-num { color: #F5A623; }
+.json-bool { color: #C084FC; }
+
+@media (max-width: 1080px) {
+  .editorial-workspace {
+    grid-template-columns: 1fr;
+  }
+  .inspector-pane {
+    position: static;
+    max-height: none;
+  }
+  .broadsheet-article {
+    padding: 24px 20px;
+  }
+}

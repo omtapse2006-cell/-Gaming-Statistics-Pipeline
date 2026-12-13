@@ -1,0 +1,116 @@
+{
+  "run": {
+    "id": 20,
+    "topic": "Stage 1/2 web sources + topic-scoped PNG chart",
+    "topic_slug": "stage-1-2-web-sources-topic-scoped-png-chart",
+    "status": "running",
+    "current_stage": 7,
+    "created_at": "2026-12-12T10:59:22Z",
+    "completed_at": null
+  },
+  "generated_at": "2026-12-12T10:59:31Z",
+  "audit_summary": {
+    "total_claims": 4,
+    "verified_count": 4,
+    "primary_count": 3,
+    "third_party_count": 1,
+    "flagged_count": 0
+  },
+  "claims": [
+    {
+      "claim_text": "- Lead Discovered Metric: Contextual Source Note reported at Reported (investors.nike.com, Primary / Verified) [1].",
+      "cite_idx": 1,
+      "source_id": 288,
+      "source_title": "Annual Reports :: NIKE, Inc. (NKE)",
+      "source_url": "https://investors.nike.com/sec-filings/annual-reports",
+      "domain": "investors.nike.com",
+      "classification": "Primary / Verified",
+      "status": "Verified",
+      "verification_note": "Cross-checked against SQLite source #288 (investors.nike.com) \u2014 Reported."
+    },
+    {
+      "claim_text": "- Contextual Source Note (Reported): Jul 15, 2026 \u00b7 Annual reports filed with securities regulators, including the annual report documents provided to shareholders. \u2014 investors.nike.com (Primary / Verified) [1]",
+      "cite_idx": 1,
+      "source_id": 288,
+      "source_title": "Annual Reports :: NIKE, Inc. (NKE)",
+      "source_url": "https://investors.nike.com/sec-filings/annual-reports",
+      "domain": "investors.nike.com",
+      "classification": "Primary / Verified",
+      "status": "Verified",
+      "verification_note": "Cross-checked against SQLite source #288 (investors.nike.com) \u2014 Reported."
+    },
+    {
+      "claim_text": "- Contextual Source Note (Reported): Nov 17, 2026 \u00b7 Apple announced results and business updates for the quarter ended September 26, 2026. \u2014 investor.apple.com (Primary / Verified) [2]",
+      "cite_idx": 2,
+      "source_id": 289,
+      "source_title": "Investor Relations - Apple",
+      "source_url": "https://investor.apple.com/investor-relations/default.aspx",
+      "domain": "investor.apple.com",
+      "classification": "Primary / Verified",
+      "status": "Verified",
+      "verification_note": "Cross-checked against SQLite source #289 (investor.apple.com) \u2014 Reported."
+    },
+    {
+      "claim_text": "- Contextual Source Note (Reported): 1 day ago \u00b7 Making every day more than ordinary: Our brands are trusted in millions of living rooms, kitchens, laundry rooms, and bathrooms\u2014and have been passed down from generation to generation. We are the people behind the brands you trust,",
+      "cite_idx": 3,
+      "source_id": 290,
+      "source_title": "Investor Relations | Procter & Gamble Investor Relations",
+      "source_url": "https://www.pginvestor.com/overview/default.aspx",
+      "domain": "pginvestor.com",
+      "classification": "Third-Party",
+      "status": "Verified",
+      "verification_note": "Cross-checked against SQLite source #290 (pginvestor.com) \u2014 Reported."
+    }
+  ],
+  "live_metrics": [],
+  "sources": [
+    {
+      "id": 288,
+      "run_id": 20,
+      "source_title": "Annual Reports :: NIKE, Inc. (NKE)",
+      "source_url": "https://investors.nike.com/sec-filings/annual-reports",
+      "domain": "investors.nike.com",
+      "source_type": "web_article",
+      "metric_label": "Contextual Source Note",
+      "metric_value": "Reported",
+      "snippet": "Jul 15, 2026 \u00b7 Annual reports filed with securities regulators, including the annual report documents provided to shareholders.",
+      "classification": "Primary / Verified",
+      "confidence_reason": "Corporate investor relations disclosure (investors.nike.com).",
+      "extracted_at": "2026-12-12T10:59:28Z",
+      "api_endpoint_url": "",
+      "raw_payload_json": ""
+    },
+    {
+      "id": 289,
+      "run_id": 20,
+      "source_title": "Investor Relations - Apple",
+      "source_url": "https://investor.apple.com/investor-relations/default.aspx",
+      "domain": "investor.apple.com",
+      "source_type": "web_article",
+      "metric_label": "Contextual Source Note",
+      "metric_value": "Reported",
+      "snippet": "Nov 17, 2026 \u00b7 Apple announced results and business updates for the quarter ended September 26, 2026.",
+      "classification": "Primary / Verified",
+      "confidence_reason": "Corporate investor relations disclosure (investor.apple.com).",
+      "extracted_at": "2026-12-12T10:59:29Z",
+      "api_endpoint_url": "",
+      "raw_payload_json": ""
+    },
+    {
+      "id": 290,
+      "run_id": 20,
+      "source_title": "Investor Relations | Procter & Gamble Investor Relations",
+      "source_url": "https://www.pginvestor.com/overview/default.aspx",
+      "domain": "pginvestor.com",
+      "source_type": "web_article",
+      "metric_label": "Contextual Source Note",
+      "metric_value": "Reported",
+      "snippet": "1 day ago \u00b7 Making every day more than ordinary: Our brands are trusted in millions of living rooms, kitchens, laundry rooms, and bathrooms\u2014and have been passed down from generation to generation. We are the people behind the brands you trust, and we\u2019re committed to making peoples\u2019 lives better in s",
+      "classification": "Third-Party",
+      "confidence_reason": "Secondary industry report, aggregator, or editorial analysis (pginvestor.com); cross-check against primary telemetry.",
+      "extracted_at": "2026-12-12T10:59:30Z",
+      "api_endpoint_url": "",
+      "raw_payload_json": ""
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "run": {
+    "id": 16,
+    "topic": "External / Console & PC",
+    "topic_slug": "external-console-pc",
+    "status": "running",
+    "current_stage": 7,
+    "created_at": "2026-12-12T10:55:25Z",
+    "completed_at": null
+  },
+  "generated_at": "2026-12-12T10:55:35Z",
+  "audit_summary": {
+    "total_claims": 2,
+    "verified_count": 2,
+    "primary_count": 0,
+    "third_party_count": 2,
+    "flagged_count": 0
+  },
+  "claims": [
+    {
+      "claim_text": "- Lead Discovered Metric: Topic Discovery Status reported at Search Throttled (duckduckgo.com, Third-Party) [1].",
+      "cite_idx": 1,
+      "source_id": 267,
+      "source_title": "Discovery Query Scope \u2014 External / Console & PC",
+      "source_url": "https://duckduckgo.com/?q=External+%2F+Console+%26+PC",
+      "domain": "duckduckgo.com",
+      "classification": "Third-Party",
+      "status": "Verified",
+      "verification_note": "Cross-checked against SQLite source #267 (duckduckgo.com) \u2014 Search Throttled."
+    },
+    {
+      "claim_text": "- Topic Discovery Status (Search Throttled): Live web search returned 0 direct HTML/PDF hits for 'External / Console & PC' in this query window; no unrelated game telemetry was injected. \u2014 duckduckgo.com (Third-Party) [1]",
+      "cite_idx": 1,
+      "source_id": 267,
+      "source_title": "Discovery Query Scope \u2014 External / Console & PC",
+      "source_url": "https://duckduckgo.com/?q=External+%2F+Console+%26+PC",
+      "domain": "duckduckgo.com",
+      "classification": "Third-Party",
+      "status": "Verified",
+      "verification_note": "Cross-checked against SQLite source #267 (duckduckgo.com) \u2014 Search Throttled."
+    }
+  ],
+  "live_metrics": [],
+  "sources": [
+    {
+      "id": 267,
+      "run_id": 16,
+      "source_title": "Discovery Query Scope \u2014 External / Console & PC",
+      "source_url": "https://duckduckgo.com/?q=External+%2F+Console+%26+PC",
+      "domain": "duckduckgo.com",
+      "source_type": "web_reference",
+      "metric_label": "Topic Discovery Status",
+      "metric_value": "Search Throttled",
+      "snippet": "Live web search returned 0 direct HTML/PDF hits for 'External / Console & PC' in this query window; no unrelated game telemetry was injected.",
+      "classification": "Third-Party",
+      "confidence_reason": "Secondary industry report, aggregator, or editorial analysis (duckduckgo.com); cross-check against primary telemetry.",
+      "extracted_at": "2026-12-12T10:55:34Z",
+      "api_endpoint_url": "",
+      "raw_payload_json": ""
+    }
+  ]
+}

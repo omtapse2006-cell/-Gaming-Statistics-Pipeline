@@ -1,0 +1,485 @@
+/* ==========================================================================
+   PAGE 1: ROBLOX CREATOR HUB — PIPELINE RUNNER (landing.css)
+   ========================================================================== */
+
+.runner-shell {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 16px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Clean Search & Runner Card Below Video Banner */
+.hero-card {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px 26px;
+}
+
+.hero-eyebrow {
+  margin-bottom: 12px;
+}
+
+.eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--text-primary);
+  max-width: 100%;
+}
+
+.hero-subtitle {
+  margin: 0 0 24px;
+  max-width: 100%;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.hero-subtitle code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Roblox Discovery Search Bar (White Focus Border + Play-Green CTA) */
+.command-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 6px 6px 6px 16px;
+  gap: 12px;
+  transition: border-color var(--transition-ui);
+}
+
+.command-bar:focus-within {
+  border-color: var(--border-focus);
+}
+
+.command-prefix {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.command-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: transparent;
+  min-width: 0;
+}
+
+.command-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Official Roblox Play-Green CTA Button */
+.command-submit {
+  background: var(--roblox-play-green);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 22px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color var(--transition-ui);
+  white-space: nowrap;
+}
+
+.command-submit:hover:not(:disabled) {
+  background: var(--roblox-play-green-hover);
+}
+
+.command-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Horizontal Scrollable Genre / Topic Chips */
+.preset-row {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.preset-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.preset-pill {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color var(--transition-ui), color var(--transition-ui), background-color var(--transition-ui);
+}
+
+.preset-pill:hover {
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+}
+
+/* Panels */
+.stepper-panel,
+.history-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.panel-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.panel-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.panel-desc code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.panel-meta-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 7-Stage Roblox Experience Grid */
+.stepper-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stage-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 12px;
+  background: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color var(--transition-ui), background-color var(--transition-ui);
+}
+
+.stage-card:hover {
+  background: var(--bg-surface-elevated);
+}
+
+.stage-card.is-running {
+  border-color: var(--roblox-blue);
+  background: var(--roblox-blue-soft);
+}
+
+.stage-card.is-done {
+  border-color: rgba(0, 176, 111, 0.45);
+  background: var(--bg-surface-elevated);
+}
+
+.stage-card.is-failed {
+  border-color: var(--roblox-crimson);
+  background: var(--roblox-crimson-soft);
+}
+
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.stage-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stage-card.is-running .stage-num {
+  color: var(--roblox-blue);
+}
+
+.stage-card.is-done .stage-num {
+  color: var(--roblox-play-green);
+}
+
+/* Checkmark Badge on Completed Experience Cards */
+.stage-indicator {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stage-card.is-running .stage-indicator {
+  background: var(--roblox-blue);
+  animation: pulseDot 1s infinite ease-in-out;
+}
+
+.stage-card.is-done .stage-indicator {
+  background: var(--roblox-play-green);
+}
+
+.stage-card.is-done .stage-indicator::after {
+  content: "✓";
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stage-card.is-failed .stage-indicator {
+  background: var(--roblox-crimson);
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.stage-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+  margin-top: 8px;
+}
+
+.stage-foot {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 9px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* 3-Column Roblox Analytics Summary Tiles */
+.inspect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.inspect-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color var(--transition-ui), background-color var(--transition-ui);
+}
+
+.inspect-card:hover {
+  border-color: var(--border-focus);
+  background: var(--bg-surface-elevated);
+}
+
+.inspect-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.inspect-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.inspect-copy {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.inspect-link {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--roblox-blue);
+  text-decoration: none;
+}
+
+.inspect-link:hover {
+  text-decoration: underline;
+}
+
+/* SQLite Run History Table */
+.history-table-wrap {
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.history-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.history-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.history-table tbody tr:hover {
+  background: var(--bg-surface-elevated);
+}
+
+.history-table td strong {
+  color: var(--text-primary);
+}
+
+.history-load-btn {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition-ui), background-color var(--transition-ui);
+}
+
+.history-load-btn:hover:not(:disabled) {
+  border-color: var(--border-focus);
+}
+
+.history-load-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.empty-cell {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 20px;
+}
+
+@media (max-width: 1080px) {
+  .stepper-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inspect-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .command-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+  }
+  .command-prefix {
+    display: none;
+  }
+  .stepper-grid {
+    grid-template-columns: 1fr;
+  }
+}
