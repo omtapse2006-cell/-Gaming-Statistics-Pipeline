@@ -70,7 +70,7 @@
         <div class="studio-card">
           <h2 class="card-title">Brand Accent Swatches</h2>
           <p class="card-desc">
-            Restyling re-renders both the high-DPI PNG infographic and the embedded <code>.docx</code> report directly in your browser.
+            Restyling re-renders both the 300 DPI PNG infographic and the embedded <code>.docx</code> report on the server.
           </p>
 
           <div class="swatch-grid" id="swatchGrid">
@@ -112,11 +112,11 @@
         <div class="studio-card">
           <h2 class="card-title">Publish-Ready Downloads</h2>
           <p class="card-desc">
-            Instant client-side export of publish-ready <code>.docx</code>, infographic <code>.png</code>, and audit <code>.json</code>.
+            Stream directly from FastAPI with proper <code>Content-Disposition</code> headers.
           </p>
 
           <div class="download-stack">
-            <a id="downloadDocxBtn" class="download-btn download-primary" href="#download-docx">
+            <a id="downloadDocxBtn" class="download-btn download-primary" href="https://gaming-statistics-pipeline-backend-nu.vercel.app/api/download/docx">
               <span>
                 <strong>Google Docs (.docx)</strong>
                 <small>Headings, styled tables, embedded 300 DPI chart &amp; citations</small>
@@ -124,7 +124,7 @@
               <span class="dl-arrow">↓</span>
             </a>
 
-            <a id="downloadPngBtn" class="download-btn" href="#download-png">
+            <a id="downloadPngBtn" class="download-btn" href="https://gaming-statistics-pipeline-backend-nu.vercel.app/api/download/png">
               <span>
                 <strong>Infographic (.png)</strong>
                 <small>300 DPI Matplotlib chart with UTC timestamp &amp; attribution</small>
@@ -132,7 +132,7 @@
               <span class="dl-arrow">↓</span>
             </a>
 
-            <a id="downloadJsonBtn" class="download-btn" href="#download-json">
+            <a id="downloadJsonBtn" class="download-btn" href="https://gaming-statistics-pipeline-backend-nu.vercel.app/api/download/audit_json">
               <span>
                 <strong>Fact-Check Audit (.json)</strong>
                 <small>Stage 4 verification ledger, claim matches &amp; source provenance</small>
@@ -155,8 +155,6 @@
     </section>
   </main>
 
-  <script src="seed_data.js"></script>
-  <script src="exporters.js"></script>
   <script src="api.js?v=roblox3"></script>
   <script src="studio.js?v=roblox3"></script>
 </body>
